@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<title>Orçamento Profissional | Etapas ou Dimensões Gerais | SC</title>
+<style>
+  * {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  }
+
+  body {
+    background: #eef2f8;
+    margin: 0;
+    padding: 20px 16px;
+  }
+
+  .container {
+    max-width: 1300px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 36px;
+    box-shadow: 0 20px 35px -12px rgba(0,0,0,0.12);
+    overflow: hidden;
+    padding: 28px 30px;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  /* Botão de apoio Mercado Pago */
+  .btn-apoio {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    background: linear-gradient(135deg, #009ee3 0%, #0073b7 100%);
+    color: white;
+    border: none;
+    border-radius: 60px;
+    padding: 10px 20px;
+    font-weight: bold;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(0, 110, 255, 0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+    z-index: 10;
+    text-decoration: none;
+  }
+
+  .btn-apoio:hover {
+    transform: scale(1.02);
+    box-shadow: 0 6px 16px rgba(0, 110, 255, 0.4);
+  }
+
+  .btn-apoio img {
+    width: 20px;
+    height: 20px;
+    filter: brightness(0) invert(1);
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 1.9rem;
+    margin: 0 0 6px 0;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    letter-spacing: -0.3px;
+    padding-right: 140px;
+  }
+
+  .badge-mo {
+    background: #ffeed9;
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 80px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #b45f2b;
+    margin-left: 12px;
+    vertical-align: middle;
+  }
+
+  .sub {
+    text-align: center;
+    color: #4a627a;
+    margin-bottom: 28px;
+    font-weight: 500;
+    border-bottom: 2px solid #eef2f7;
+    padding-bottom: 12px;
+  }
+
+  .selector-modo {
+    background: #e8f0fe;
+    border-radius: 60px;
+    padding: 8px;
+    margin-bottom: 24px;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .modo-btn {
+    flex: 1;
+    background: transparent;
+    color: #1f5e8e;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: none;
+  }
+
+  .modo-btn.ativo {
+    background: #1c6fb0;
+    color: white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  .modo-btn:hover {
+    background: #cde3f5;
+    transform: none;
+  }
+
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+
+  .grid-3col {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+
+  .grid-4col {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+
+  input, select, textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 24px;
+    border: 1px solid #cfdee9;
+    background: #ffffff;
+    font-size: 1rem;
+    transition: 0.2s;
+    outline: none;
+  }
+
+  input:focus, select:focus {
+    border-color: #2a73ff;
+    box-shadow: 0 0 0 3px rgba(42,115,255,0.15);
+  }
+
+  label {
+    font-weight: 600;
+    color: #1f3a64;
+    margin-bottom: 6px;
+    display: inline-block;
+    font-size: 0.85rem;
+  }
+
+  .card-dimensoes {
+    background: #f0f6fa;
+    border-radius: 28px;
+    padding: 18px 22px;
+    margin: 18px 0 18px;
+    border: 1px solid #d2e3f0;
+  }
+
+  .card-dimensoes h3 {
+    margin: 0 0 12px 0;
+    font-size: 1.2rem;
+    color: #1f5e8e;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-section {
+    background: #f8fafd;
+    border-radius: 28px;
+    padding: 18px 20px;
+    margin: 24px 0 16px 0;
+    border: 1px solid #e2edf7;
+    transition: 0.3s;
+  }
+
+  .etapas-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .etapas-header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: #0b2b4b;
+  }
+
+  .etapas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 20px;
+    margin-top: 12px;
+  }
+
+  .item-card {
+    background: white;
+    border-radius: 26px;
+    padding: 16px 18px;
+    transition: 0.1s;
+    border: 1px solid #e4ecf5;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+  }
+
+  .item-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .item-top input[type="checkbox"] {
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    accent-color: #1e6f3f;
+    transform: scale(1);
+  }
+
+  .item-title {
+    font-weight: 800;
+    font-size: 1rem;
+    color: #1e3a5f;
+  }
+
+  .item-sub {
+    font-size: 0.65rem;
+    color: #8d6e3c;
+    background: #fef5e7;
+    display: inline-block;
+    padding: 2px 12px;
+    border-radius: 30px;
+    margin-top: 4px;
+  }
+
+  .campos-duplos {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 8px;
+    background: #f9fbfe;
+    padding: 10px 12px;
+    border-radius: 24px;
+  }
+
+  .campo-unit {
+    flex: 1;
+    min-width: 120px;
+  }
+
+  .campo-unit label {
+    font-size: 0.7rem;
+    margin-bottom: 2px;
+    display: block;
+    color: #2c5a7a;
+  }
+
+  .campo-unit input {
+    padding: 10px 12px;
+    border-radius: 40px;
+    font-weight: 500;
+    font-size: 0.9rem;
+  }
+
+  .result-area {
+    background: linear-gradient(145deg, #f1f9fe, #ffffff);
+    border-radius: 32px;
+    padding: 20px;
+    margin-top: 22px;
+    border: 1px solid #cde3f5;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.03);
+  }
+
+  .total-final {
+    font-size: 2rem;
+    font-weight: 800;
+    color: #106e3e;
+    background: #e1f3e9;
+    display: inline-block;
+    padding: 8px 28px;
+    border-radius: 60px;
+    margin-top: 12px;
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 16px;
+    margin: 20px 0 20px;
+    flex-wrap: wrap;
+  }
+
+  button {
+    flex: 1;
+    background: #1c6fb0;
+    border: none;
+    padding: 14px 12px;
+    font-weight: bold;
+    font-size: 1rem;
+    border-radius: 60px;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  button:hover {
+    background: #0f5a94;
+    transform: translateY(-1px);
+  }
+
+  .btn-salvar {
+    background: #2c7a4d;
+  }
+
+  .btn-salvar:hover {
+    background: #1f5f3b;
+  }
+
+  .btn-whats {
+    background: #25b860;
+  }
+
+  .btn-whats:hover {
+    background: #1e9e4e;
+  }
+
+  .btn-aux {
+    background: #5d6b7a;
+  }
+  .btn-aux:hover {
+    background: #3e4b5a;
+  }
+
+  .btn-apoio-footer {
+    background: linear-gradient(135deg, #009ee3 0%, #0073b7 100%);
+    margin-top: 20px;
+    width: auto;
+    min-width: 250px;
+  }
+
+  .historico-box {
+    background: #fefcf5;
+    border-radius: 28px;
+    padding: 16px 20px;
+    margin-top: 28px;
+    max-height: 340px;
+    overflow-y: auto;
+    border: 1px solid #eedfa0;
+  }
+
+  .historico-item {
+    background: #fff7e8;
+    margin-bottom: 14px;
+    padding: 12px 16px;
+    border-radius: 24px;
+    border-left: 6px solid #ffb347;
+  }
+
+  hr {
+    margin: 14px 0;
+    border-color: #e2eaf1;
+  }
+
+  small.nota {
+    display: block;
+    text-align: center;
+    font-size: 0.7rem;
+    color: #7f8c8d;
+    margin-top: 20px;
+  }
+
+  .info-dimensao {
+    font-size: 0.8rem;
+    color: #2c7a4d;
+    background: #e9f3e9;
+    padding: 6px 12px;
+    border-radius: 40px;
+    display: inline-block;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  .apoio-container {
+    text-align: center;
+    margin: 15px 0 5px;
+  }
+
+  @media (max-width: 780px) {
+    .container {
+      padding: 18px;
+    }
+    h1 {
+      padding-right: 0;
+      font-size: 1.4rem;
+    }
+    .btn-apoio {
+      position: relative;
+      top: 0;
+      right: 0;
+      margin-bottom: 15px;
+      justify-content: center;
+      width: 100%;
+    }
+    .etapas-grid {
+      grid-template-columns: 1fr;
+    }
+    .campos-duplos {
+      flex-direction: column;
+    }
+    .grid-3col, .grid-4col {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- Botão de apoio Mercado Pago fixo -->
+  <a href="https://mpago.la/1S9jzad" target="_blank" class="btn-apoio" id="botaoApoio">
+    💙 Apoiar projeto
+  </a>
+
+  <h1>📐 ORÇAMENTO PROFISSIONAL <span class="badge-mo">ETAPAS OU DIMENSÕES GERAIS</span></h1>
+  <div class="sub">Escolha o modo de orçamento: detalhado por etapas ou simplificado (apenas dimensões gerais)</div>
+
+  <!-- SELETOR DE MODO -->
+  <div class="selector-modo">
+    <button id="modoDetalhadoBtn" class="modo-btn ativo" onclick="setModoOrcamento('detalhado')">📋 MODO DETALHADO (por etapas)</button>
+    <button id="modoSimplesBtn" class="modo-btn" onclick="setModoOrcamento('simples')">📏 MODO SIMPLIFICADO (apenas dimensões gerais)</button>
+  </div>
+
+  <!-- DADOS DO CLIENTE E OBRA -->
+  <div class="grid-2col">
+    <input type="text" id="cliente" placeholder="Nome do cliente / obra" autocomplete="off">
+    <input type="text" id="cidade" placeholder="Cidade / local">
+  </div>
+
+  <!-- SEÇÃO DIMENSÕES GERAIS (Sempre visível) -->
+  <div class="card-dimensoes">
+    <h3>📏 DIMENSÕES GERAIS DA OBRA COMPLETA</h3>
+    <div class="grid-4col">
+      <div>
+        <label>📐 Largura (metros)</label>
+        <input type="number" id="larguraGeral" step="0.1" value="8.0" placeholder="Largura">
+      </div>
+      <div>
+        <label>📏 Comprimento (metros)</label>
+        <input type="number" id="comprimentoGeral" step="0.1" value="12.0" placeholder="Comprimento">
+      </div>
+      <div>
+        <label>📐 Altura / Pé direito (metros)</label>
+        <input type="number" id="alturaGeral" step="0.1" value="2.8" placeholder="Altura">
+      </div>
+      <div>
+        <label>💰 Valor de referência (R$/m² geral)</label>
+        <input type="number" id="valorReferenciaM2" step="10" value="850" placeholder="R$/m²">
+        <small style="font-size: 0.65rem; color:#5a6e7a;">Custo estimado por m² da obra completa</small>
+      </div>
+    </div>
+    <div style="margin-top: 12px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center;">
+      <div class="info-dimensao">🏠 Área do pavimento: <strong id="areaPavimentoPreview">0.00</strong> m²</div>
+      <div class="info-dimensao">📐 Volume aproximado: <strong id="volumePreview">0.00</strong> m³</div>
+      <div class="info-dimensao" style="background:#e1f0fa;">💰 Custo referência (R$): <strong id="custoReferenciaPreview">0.00</strong></div>
+      <button type="button" class="btn-aux" onclick="sugerirMetragensDasDimensoes()" style="padding: 8px 16px; background:#2c7a4d;" id="btnSugerirEtapas">✨ Sugerir metragens nas etapas</button>
+    </div>
+  </div>
+
+  <!-- PADRÃO DE ACABAMENTO (visível apenas no modo detalhado) -->
+  <select id="padrao" style="margin: 8px 0 4px;">
+    <option value="economico">🔨 ECONÔMICO (referência de R$/m²)</option>
+    <option value="medio" selected>⭐ MÉDIO SC (referência padrão)</option>
+    <option value="alto">💎 ALTO PADRÃO (referência premium)</option>
+  </select>
+
+  <!-- ETAPAS COM METRAGEM E VALOR POR M² INDIVIDUAL (visível apenas no modo detalhado) -->
+  <div id="etapasSection" class="card-section">
+    <div class="etapas-header">
+      <h2>📋 Serviços da Obra</h2>
+      <small>✔️ Marque o serviço | ✏️ Digite a metragem (m²) e o valor por m²</small>
+    </div>
+    <div id="etapasContainer" class="etapas-grid"></div>
+  </div>
+
+  <!-- DESPESAS EXTRAS + LUCRO (visível em ambos os modos) -->
+  <div class="grid-2col">
+    <div>
+      <label>💰 Despesas extras (R$)</label>
+      <input type="number" id="extras" value="0" placeholder="Frete, alimentação, etc" step="100">
+    </div>
+    <div>
+      <label>📈 Margem de lucro / administração (%)</label>
+      <input type="number" id="lucro" value="12" step="1" placeholder="%">
+    </div>
+  </div>
+
+  <!-- BOTÕES -->
+  <div class="btn-group">
+    <button onclick="calcularOrcamento()">📐 CALCULAR ORÇAMENTO</button>
+    <button onclick="salvarOrcamento()" class="btn-salvar">💾 SALVAR ORÇAMENTO</button>
+    <button onclick="enviarWhatsApp()" class="btn-whats">📲 WHATSAPP</button>
+  </div>
+
+  <!-- RESULTADO DETALHADO -->
+  <div id="resultadoArea" class="result-area">
+    <div style="font-weight: 700; font-size: 1.2rem;">📄 Resumo da Proposta</div>
+    <div id="resultadoDetalhe" style="margin-top: 12px;">Escolha o modo de orçamento e clique em CALCULAR</div>
+  </div>
+
+  <!-- Botão de apoio Mercado Pago na área de resultados -->
+  <div class="apoio-container">
+    <a href="https://mpago.la/1S9jzad" target="_blank" class="btn-apoio-footer" style="display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #009ee3, #0073b7); color: white; padding: 12px 24px; border-radius: 60px; text-decoration: none; font-weight: bold; margin: 15px 0 5px;">
+      💙 Apoiar este projeto no Mercado Pago
+    </a>
+  </div>
+
+  <!-- HISTÓRICO -->
+  <div style="margin-top: 28px;">
+    <h3 style="display: flex; align-items: center; gap: 8px;">📂 Histórico de orçamentos salvos</h3>
+    <div id="historicoList" class="historico-box">
+      Nenhum orçamento salvo ainda.
+    </div>
+    <button onclick="limparHistorico()" style="background:#8b6b4d; margin-top: 12px; padding: 8px;">🗑️ Limpar histórico</button>
+  </div>
+  <small class="nota">💡 No modo SIMPLIFICADO, o orçamento é calculado apenas com base na área total (largura × comprimento) e no valor de referência R$/m². No modo DETALHADO, você define metragens e valores individuais para cada etapa.</small>
+</div>
+
+<script>
+  // Variável de controle do modo
+  let modoAtual = "detalhado"; // 'detalhado' ou 'simples'
+
+  // BASE DE ETAPAS
+  const etapasBase = [
+    { nome: "🏗️ Fundação / Baldrame", padraoMedio: 120, eco: 90, alto: 155 },
+    { nome: "🧱 Alvenaria (blocos/tijolos)", padraoMedio: 92, eco: 72, alto: 125 },
+    { nome: "🪚 Chapisco + Reboco interno", padraoMedio: 38, eco: 30, alto: 52 },
+    { nome: "🏚️ Chapisco + Reboco externo", padraoMedio: 42, eco: 34, alto: 56 },
+    { nome: "🧹 Contrapiso (regularização)", padraoMedio: 32, eco: 26, alto: 46 },
+    { nome: "🪞 Assentamento cerâmica (piso/parede)", padraoMedio: 56, eco: 44, alto: 76 },
+    { nome: "✨ Assentamento porcelanato", padraoMedio: 76, eco: 60, alto: 100 },
+    { nome: "🧺 Forro PVC (instalação)", padraoMedio: 30, eco: 24, alto: 42 },
+    { nome: "🎨 Pintura profissional (paredes + teto)", padraoMedio: 24, eco: 18, alto: 36 },
+    { nome: "🏠 Cobertura / Telhado (estrutura+telhas)", padraoMedio: 58, eco: 46, alto: 82 },
+    { nome: "⚡ Instalação elétrica (pontos, fiação)", padraoMedio: 68, eco: 52, alto: 90 },
+    { nome: "💧 Instalação hidráulica (água/esgoto)", padraoMedio: 64, eco: 48, alto: 88 },
+    { nome: "🪟 Esquadrias (instalação portas/janelas)", padraoMedio: 36, eco: 28, alto: 56 },
+    { nome: "🧯 Impermeabilização (áreas molhadas)", padraoMedio: 32, eco: 22, alto: 50 },
+    { nome: "🛠️ construção de+muros", padraoMedio: 180, eco: 150, alto: 230 },
+    { nome: "🚧 Calçadas / passeios (m²)", padraoMedio: 28, eco: 20, alto: 44 }
+  ];
+
+  // Alternar modo de orçamento
+  function setModoOrcamento(modo) {
+    modoAtual = modo;
+    const modoDetBtn = document.getElementById("modoDetalhadoBtn");
+    const modoSimpBtn = document.getElementById("modoSimplesBtn");
+    const etapasSection = document.getElementById("etapasSection");
+    const selectPadrao = document.getElementById("padrao");
+    const btnSugerir = document.getElementById("btnSugerirEtapas");
+
+    if (modo === "detalhado") {
+      modoDetBtn.classList.add("ativo");
+      modoSimpBtn.classList.remove("ativo");
+      etapasSection.classList.remove("hidden");
+      selectPadrao.classList.remove("hidden");
+      if (btnSugerir) btnSugerir.style.display = "inline-flex";
+    } else {
+      modoSimpBtn.classList.add("ativo");
+      modoDetBtn.classList.remove("ativo");
+      etapasSection.classList.add("hidden");
+      selectPadrao.classList.add("hidden");
+      if (btnSugerir) btnSugerir.style.display = "none";
+    }
+    document.getElementById("resultadoDetalhe").innerHTML = "Modo alterado. Clique em CALCULAR para gerar o orçamento.";
+  }
+
+  function renderizarEtapas() {
+    const container = document.getElementById("etapasContainer");
+    if (!container) return;
+    let html = "";
+    etapasBase.forEach((etapa, idx) => {
+      const valorMedio = etapa.padraoMedio;
+      const metragemSugerida = (idx === 0) ? "48" : (idx === 1 ? "48" : "45");
+      html += `
+        <div class="item-card" data-idx="${idx}">
+          <div class="item-top">
+            <input type="checkbox" class="ck-etapa" id="ck_${idx}" checked>
+            <div>
+              <div class="item-title">${etapa.nome}</div>
+              <div class="item-sub">💰 Valor unitário (R$/m²) e metragem específica</div>
+            </div>
+          </div>
+          <div class="campos-duplos">
+            <div class="campo-unit">
+              <label>📏 Metragem (m²) deste serviço</label>
+              <input type="number" step="0.1" id="metragem_${idx}" class="metragem-input" value="${metragemSugerida}" placeholder="m²">
+            </div>
+            <div class="campo-unit">
+              <label>💲 Valor por m² (R$)</label>
+              <input type="number" step="0.5" id="valor_${idx}" class="valor-input" value="${valorMedio}" placeholder="R$/m²">
+            </div>
+          </div>
+        </div>
+      `;
+    });
+    container.innerHTML = html;
+    carregarPadraoAtual();
+    atualizarPreviewsDimensoes();
+  }
+
+  function atualizarPreviewsDimensoes() {
+    const larg = parseFloat(document.getElementById("larguraGeral").value) || 0;
+    const comp = parseFloat(document.getElementById("comprimentoGeral").value) || 0;
+    const alt = parseFloat(document.getElementById("alturaGeral").value) || 0;
+    const valorRefM2 = parseFloat(document.getElementById("valorReferenciaM2").value) || 0;
+    const area = larg * comp;
+    const volume = larg * comp * alt;
+    const custoReferencia = area * valorRefM2;
+    document.getElementById("areaPavimentoPreview").innerText = area.toFixed(2);
+    document.getElementById("volumePreview").innerText = volume.toFixed(2);
+    document.getElementById("custoReferenciaPreview").innerText = "R$ " + custoReferencia.toFixed(2);
+  }
+
+  function sugerirMetragensDasDimensoes() {
+    if (modoAtual !== "detalhado") return;
+    const larg = parseFloat(document.getElementById("larguraGeral").value) || 0;
+    const comp = parseFloat(document.getElementById("comprimentoGeral").value) || 0;
+    const areaBase = larg * comp;
+    if (areaBase <= 0) {
+      alert("Informe largura e comprimento maiores que zero para sugerir as metragens.");
+      return;
+    }
+    for (let i = 0; i < etapasBase.length; i++) {
+      const inputMetragem = document.getElementById(`metragem_${i}`);
+      if (inputMetragem) {
+        inputMetragem.value = areaBase.toFixed(2);
+      }
+    }
+    alert(`Metragens sugeridas com base na área de ${areaBase.toFixed(2)} m².`);
+  }
+
+  function carregarPadraoAtual() {
+    const padrao = document.getElementById("padrao").value;
+    for (let i = 0; i < etapasBase.length; i++) {
+      const inputValor = document.getElementById(`valor_${i}`);
+      if (!inputValor) continue;
+      const etapa = etapasBase[i];
+      let novoValor = etapa.padraoMedio;
+      if (padrao === "economico") novoValor = etapa.eco;
+      if (padrao === "alto") novoValor = etapa.alto;
+      inputValor.value = novoValor;
+    }
+  }
+
+  function calcularOrcamento() {
+    if (modoAtual === "simples") {
+      calcularOrcamentoSimples();
+    } else {
+      calcularOrcamentoDetalhado();
+    }
+  }
+
+  function calcularOrcamentoSimples() {
+    const larg = parseFloat(document.getElementById("larguraGeral").value) || 0;
+    const comp = parseFloat(document.getElementById("comprimentoGeral").value) || 0;
+    const alt = parseFloat(document.getElementById("alturaGeral").value) || 0;
+    const valorRefM2 = parseFloat(document.getElementById("valorReferenciaM2").value) || 0;
+    const area = larg * comp;
+    
+    if (area <= 0 || valorRefM2 <= 0) {
+      document.getElementById("resultadoDetalhe").innerHTML = "<span style='color:#c0392b;'>⚠️ Informe largura, comprimento e valor de referência (R$/m²) válidos.</span>";
+      return;
+    }
+    
+    let custoBase = area * valorRefM2;
+    let extras = parseFloat(document.getElementById("extras").value) || 0;
+    let percentualLucro = parseFloat(document.getElementById("lucro").value) || 0;
+    let subtotal = custoBase + extras;
+    let valorLucro = subtotal * (percentualLucro / 100);
+    let totalGeral = subtotal + valorLucro;
+    
+    let detalhesHtml = `
+      <div style="font-size: 0.95rem;">
+        <strong>📊 ORÇAMENTO SIMPLIFICADO (Dimensões Gerais)</strong><br>
+        <div style="background:#eef3fc; padding: 8px 12px; border-radius: 20px; margin: 8px 0;">
+          <strong>📐 Dimensões da obra:</strong> ${larg.toFixed(2)}m (L) x ${comp.toFixed(2)}m (C) x ${alt.toFixed(2)}m (H)<br>
+          <strong>🏠 Área total:</strong> ${area.toFixed(2)} m²<br>
+          <strong>💰 Valor base por m²:</strong> R$ ${valorRefM2.toFixed(2)}
+        </div>
+        <hr>
+        <div style="display: flex; justify-content: space-between;"><span>💰 Custo base (área × R$/m²):</span><strong>R$ ${custoBase.toFixed(2)}</strong></div>
+        <div style="display: flex; justify-content: space-between;"><span>📦 Despesas extras:</span><strong>R$ ${extras.toFixed(2)}</strong></div>
+        <div style="display: flex; justify-content: space-between;"><span>📈 Lucro (${percentualLucro}%):</span><strong>R$ ${valorLucro.toFixed(2)}</strong></div>
+        <hr>
+        <div style="text-align: right;"><span style="font-weight: 600; font-size: 1.2rem;">VALOR TOTAL DA OBRA:</span><br><span class="total-final">R$ ${totalGeral.toFixed(2)}</span></div>
+        <div style="font-size: 0.7rem; margin-top: 14px; background:#f9f0e0; border-radius: 20px; padding: 10px;">✅ Orçamento baseado nas dimensões gerais da obra.</div>
+      </div>
+    `;
+    
+    document.getElementById("resultadoDetalhe").innerHTML = detalhesHtml;
+    window.ultimoOrcamentoHTML = detalhesHtml;
+    window.ultimoTotal = totalGeral;
+    window.ultimoModo = "simples";
+  }
+
+  function calcularOrcamentoDetalhado() {
+    let totalGeralServicos = 0;
+    const larg = parseFloat(document.getElementById("larguraGeral").value) || 0;
+    const comp = parseFloat(document.getElementById("comprimentoGeral").value) || 0;
+    const alt = parseFloat(document.getElementById("alturaGeral").value) || 0;
+    const areaPav = larg * comp;
+    
+    let detalhesHtml = `<div style="font-size: 0.95rem;"><strong>📊 ORÇAMENTO DETALHADO POR ETAPA</strong><br>`;
+    detalhesHtml += `<div style="background:#eef3fc; padding: 8px 12px; border-radius: 20px; margin: 8px 0;">
+      <strong>📐 Dimensões gerais:</strong> ${larg.toFixed(2)}m (L) x ${comp.toFixed(2)}m (C) x ${alt.toFixed(2)}m (H) | Área: ${areaPav.toFixed(2)} m²
+    </div>`;
+    detalhesHtml += `<div style="background:#eef3fc; padding: 8px 12px; border-radius: 20px; margin: 12px 0;"><strong>🔨 Serviços com suas respectivas metragens:</strong></div><ul style="list-style-type: none; padding-left: 6px;">`;
+    
+    let servicosAtivos = [];
+    let temItemAtivo = false;
+    
+    for (let i = 0; i < etapasBase.length; i++) {
+      const checkbox = document.getElementById(`ck_${i}`);
+      const isChecked = checkbox ? checkbox.checked : true;
+      if (!isChecked) continue;
+      
+      const inputMetragem = document.getElementById(`metragem_${i}`);
+      let metragem = parseFloat(inputMetragem ? inputMetragem.value : 0);
+      if (isNaN(metragem) || metragem <= 0) metragem = 0;
+      
+      const inputValor = document.getElementById(`valor_${i}`);
+      let valorM2 = parseFloat(inputValor ? inputValor.value : 0);
+      if (isNaN(valorM2)) valorM2 = 0;
+      
+      if (metragem <= 0 || valorM2 <= 0) continue;
+      
+      temItemAtivo = true;
+      const custoEtapa = metragem * valorM2;
+      totalGeralServicos += custoEtapa;
+      servicosAtivos.push(`<li style="margin-bottom: 12px; display: flex; justify-content: space-between; border-bottom: 1px dashed #dce5ef; flex-wrap:wrap;">
+          <span><strong>${etapasBase[i].nome}</strong><br><span style="font-size:0.7rem;">${metragem.toFixed(2)} m² × ${valorM2.toFixed(2)} R$/m²</span></span>
+          <span><strong>R$ ${custoEtapa.toFixed(2)}</strong></span>
+        </li>`);
+    }
+    
+    if (!temItemAtivo || servicosAtivos.length === 0) {
+      document.getElementById("resultadoDetalhe").innerHTML = "<span style='color:#e67e22;'>⚠️ Selecione ao menos uma etapa e informe metragem > 0 e valor por m² válido.</span>";
+      return;
+    }
+    
+    detalhesHtml += servicosAtivos.join("");
+    detalhesHtml += `</ul><hr>`;
+    
+    let extras = parseFloat(document.getElementById("extras").value) || 0;
+    let percentualLucro = parseFloat(document.getElementById("lucro").value) || 0;
+    let subtotal = totalGeralServicos + extras;
+    let valorLucro = subtotal * (percentualLucro / 100);
+    let totalGeral = subtotal + valorLucro;
+    
+    detalhesHtml += `<div style="display: flex; justify-content: space-between;"><span>💰 Soma dos serviços: </span><strong>R$ ${totalGeralServicos.toFixed(2)}</strong></div>`;
+    detalhesHtml += `<div style="display: flex; justify-content: space-between;"><span>📦 Despesas extras: </span><strong>R$ ${extras.toFixed(2)}</strong></div>`;
+    detalhesHtml += `<div style="display: flex; justify-content: space-between;"><span>📈 Lucro (${percentualLucro}%): </span><strong>R$ ${valorLucro.toFixed(2)}</strong></div>`;
+    detalhesHtml += `<hr><div style="text-align: right;"><span style="font-weight: 600; font-size: 1.2rem;">VALOR TOTAL DA OBRA:</span><br><span class="total-final">R$ ${totalGeral.toFixed(2)}</span></div>`;
+    detalhesHtml += `<div style="font-size: 0.7rem; margin-top: 14px; background:#f9f0e0; border-radius: 20px; padding: 10px;">✅ Orçamento detalhado com metragens individuais por serviço.</div>`;
+    
+    document.getElementById("resultadoDetalhe").innerHTML = detalhesHtml;
+    window.ultimoOrcamentoHTML = detalhesHtml;
+    window.ultimoTotal = totalGeral;
+    window.ultimoModo = "detalhado";
+  }
+
+  function salvarOrcamento() {
+    const clienteNome = document.getElementById("cliente").value.trim() || "Cliente não informado";
+    const cidadeNome = document.getElementById("cidade").value.trim() || "Cidade não informada";
+    
+    let conteudoResultado = document.getElementById("resultadoDetalhe").innerHTML;
+    if (!conteudoResultado || conteudoResultado.includes("Escolha o modo") || conteudoResultado.includes("Clique em CALCULAR")) {
+      calcularOrcamento();
+      conteudoResultado = document.getElementById("resultadoDetalhe").innerHTML;
+    }
+    
+    const dataStr = new Date().toLocaleString('pt-BR');
+    const modoTexto = modoAtual === "simples" ? "📏 Modo Simplificado" : "📋 Modo Detalhado";
+    const cardHistorico = `
+      <div class="historico-item">
+        <div style="font-weight: bold;">🏷️ ${clienteNome} | ${cidadeNome}</div>
+        <div style="font-size: 0.7rem; color:#8a6e3d;">${modoTexto} | 📅 ${dataStr}</div>
+        <div style="margin-top: 6px; font-size: 0.8rem;">${conteudoResultado.substring(0, 340)}${conteudoResultado.length > 340 ? '…' : ''}</div>
+        <details><summary style="cursor:pointer; font-size:0.7rem;">🔍 Visualizar completo</summary><div style="background:#fff3df; padding:8px; border-radius: 16px; margin-top:6px; max-height: 200px; overflow:auto;">${conteudoResultado}</div></details>
+        <hr><div style="font-weight: 600; color:#1b5e2a;">💰 Total: ${window.ultimoTotal ? "R$ " + window.ultimoTotal.toFixed(2) : "---"}</div>
+      </div>
+    `;
+    
+    let historicoAtual = localStorage.getItem("orcamentosSC_modos") || "";
+    historicoAtual = cardHistorico + historicoAtual;
+    localStorage.setItem("orcamentosSC_modos", historicoAtual);
+    mostrarHistorico();
+    alert("✅ Orçamento salvo com sucesso!");
+  }
+  
+  function mostrarHistorico() {
+    const historicoRaw = localStorage.getItem("orcamentosSC_modos");
+    const containerHist = document.getElementById("historicoList");
+    if (!historicoRaw || historicoRaw.trim() === "") {
+      containerHist.innerHTML = "Nenhum orçamento salvo ainda.";
+      return;
+    }
+    containerHist.innerHTML = historicoRaw;
+  }
+  
+  function limparHistorico() {
+    if (confirm("Apagar todo o histórico de orçamentos?")) {
+      localStorage.removeItem("orcamentosSC_modos");
+      mostrarHistorico();
+    }
+  }
+  
+  function enviarWhatsApp() {
+    calcularOrcamento();
+    if (!window.ultimoTotal) {
+      alert("Calcule o orçamento antes de compartilhar.");
+      return;
+    }
+    const cliente = document.getElementById("cliente").value.trim() || "Cliente";
+    const cidade = document.getElementById("cidade").value.trim() || "-";
+    const total = window.ultimoTotal || 0;
+    const modo = modoAtual === "simples" ? "SIMPLIFICADO" : "DETALHADO";
+    let textoOrcamento = document.getElementById("resultadoDetalhe").innerText || "";
+    textoOrcamento = textoOrcamento.substring(0, 800);
+    const mensagem = `🏗 *ORÇAMENTO - MODO ${modo}*\nCliente: ${cliente}\nLocal: ${cidade}\n\n${textoOrcamento}`;
+    const url = `https://wa.me/?text=${encodeURIComponent(mensagem)}`;
+    window.open(url, '_blank');
+  }
+  
+  function bindDimensionEvents() {
+    const larg = document.getElementById("larguraGeral");
+    const comp = document.getElementById("comprimentoGeral");
+    const alt = document.getElementById("alturaGeral");
+    const valorRef = document.getElementById("valorReferenciaM2");
+    const update = () => atualizarPreviewsDimensoes();
+    larg.addEventListener("input", update);
+    comp.addEventListener("input", update);
+    alt.addEventListener("input", update);
+    valorRef.addEventListener("input", update);
+    update();
+  }
+  
+  function init() {
+    renderizarEtapas();
+    bindDimensionEvents();
+    mostrarHistorico();
+    setModoOrcamento("detalhado");
+  }
+  
+  init();
+  window.setModoOrcamento = setModoOrcamento;
+  window.calcularOrcamento = calcularOrcamento;
+  window.salvarOrcamento = salvarOrcamento;
+  window.limparHistorico = limparHistorico;
+  window.enviarWhatsApp = enviarWhatsApp;
+  window.sugerirMetragensDasDimensoes = sugerirMetragensDasDimensoes;
+</script>
+</body>
+</html>
